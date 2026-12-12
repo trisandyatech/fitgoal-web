@@ -121,6 +121,8 @@ section { position: relative; }
 /* ---------- Gallery ---------- */
 .gallery-sec { padding: 100px 0; border-top: 1px solid var(--line); background: var(--bg-2); }
 .gallery { display: flex; gap: 30px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 20px 28px 50px; max-width: 100%; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.gallery figure:first-child { margin-left: auto; }
+.gallery figure:last-child { margin-right: auto; }
 .gallery figure { flex: none; margin: 0; scroll-snap-align: center; text-align: center; }
 .gallery .phone { --w: 270px; }
 .gallery figcaption { margin-top: 24px; font-family: var(--font-head); font-size: 22px; font-weight: 700; }
