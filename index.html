@@ -1,211 +1,260 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fitgoal - Gamify Your Fitness Journey</title>
-    <meta name="description" content="Fitgoal is a social fitness app by Trisandya Technology Solutions: track daily steps, join challenges, and compete on leaderboards with friends." />
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-    
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitgoal: Walk more. Compete. Win.</title>
+  <meta name="description" content="Fitgoal is a social fitness app that turns your daily steps into challenges, leaderboards, squads and streaks with friends. Launching on Android first.">
+  <link rel="canonical" href="https://www.fitgoal.app/">
+  <meta name="theme-color" content="#10131a">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fitgoal">
+  <meta property="og:title" content="Fitgoal: Walk more. Compete. Win.">
+  <meta property="og:description" content="Turn your daily steps into challenges, leaderboards, squads and streaks with friends.">
+  <meta property="og:url" content="https://www.fitgoal.app/">
+  <meta property="og:image" content="https://www.fitgoal.app/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"Trisandya Technology Solutions Private Limited","url":"https://www.trisandya.com","brand":{"@type":"Brand","name":"Fitgoal","url":"https://www.fitgoal.app"},"email":"jyothi@trisandya.com"}
+  </script>
 </head>
 <body>
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-bg"></div>
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <div class="badge">Android first · launching soon</div>
-                    <h1 class="hero-title">
-                        <span class="gradient-text">Fitgoal</span>
-                    </h1>
-                    <p class="hero-subtitle">Gamify your fitness journey. Compete. Connect. Conquer.</p>
-                    <div class="hero-buttons">
-                        <a class="btn btn-primary" href="#contact">
-                            <i data-lucide="mail"></i>
-                            Request early access
-                        </a>
-                        <a class="btn btn-secondary" href="#features">
-                            <i data-lucide="trophy"></i>
-                            See features
-                        </a>
-                    </div>
-                </div>
-                <div class="hero-phone">
-                    <div class="phone-mockup">
-                        <div class="phone-content">
-                            <div class="progress-card">
-                                <h3>Today's Progress</h3>
-                                <div class="steps">8,547 steps</div>
-                                <div class="goal">Goal: 10,000 steps</div>
-                            </div>
-                            <div class="challenges-card">
-                                <h4>Active Challenges</h4>
-                                <div class="challenge-item">
-                                    <div class="challenge-title">Walk 50,000 steps</div>
-                                    <div class="challenge-time">2 days left</div>
-                                </div>
-                                <div class="challenge-item">
-                                    <div class="challenge-title">Beat your friends</div>
-                                    <div class="challenge-time">You're #2!</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="trophy-float">
-                        <i data-lucide="trophy"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Features Section -->
-    <section class="features" id="features">
-        <div class="container">
-            <div class="section-header">
-                <h2>Everything you need to stay <span class="text-gradient">motivated</span></h2>
-                <p>Daily tracking, friendly competition and a community to move with.</p>
-            </div>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon trending-up">
-                        <i data-lucide="trending-up"></i>
-                    </div>
-                    <h3>Steps, goals &amp; streaks</h3>
-                    <p>Track daily steps, distance and active calories from Health Connect. Set your own daily goal and keep your streak alive.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon trophy">
-                        <i data-lucide="trophy"></i>
-                    </div>
-                    <h3>Challenges</h3>
-                    <p>Join public step challenges or create a private one and invite friends with a code. Winners are announced when it ends.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon users">
-                        <i data-lucide="users"></i>
-                    </div>
-                    <h3>Social feed</h3>
-                    <p>Share a short update with your step stats, follow friends, and cheer them on with likes and comments.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon map-pin">
-                        <i data-lucide="map-pin"></i>
-                    </div>
-                    <h3>Live leaderboards</h3>
-                    <p>Daily, weekly, monthly and all-time rankings, with a pinned row that shows how many steps separate you from the next place.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon gift">
-                        <i data-lucide="gift"></i>
-                    </div>
-                    <h3>Points &amp; achievements</h3>
-                    <p>Earn points for hitting your goal and finishing challenges, and unlock badges for streaks and milestones.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon building">
-                        <i data-lucide="users"></i>
-                    </div>
-                    <h3>Squads &amp; face-offs</h3>
-                    <p>Team up with friends or family, pool your weekly steps, and challenge another squad to a weekly face-off.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="brand" aria-label="Fitgoal home">FITGOAL</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#track">Track</a>
+      <a href="#compete">Compete</a>
+      <a href="#more">Screens</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#early-access" class="btn btn-primary nav-cta">Get early access</a>
+    <button class="menu-btn" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
 
-    <!-- How It Works Section -->
-    <section class="how-it-works" id="how">
-        <div class="container">
-            <div class="section-header">
-                <h2>How It <span class="text-gradient">Works</span></h2>
-                <p>Get started in three simple steps</p>
-            </div>
-            <div class="steps-grid">
-                <div class="step">
-                    <div class="step-icon">
-                        <i data-lucide="target"></i>
-                        <div class="step-number">01</div>
-                    </div>
-                    <h3>Track</h3>
-                    <p>Connect Health Connect once. Your steps, distance and active calories sync in the background.</p>
-                </div>
-                <div class="step">
-                    <div class="step-icon">
-                        <i data-lucide="trophy"></i>
-                        <div class="step-number">02</div>
-                    </div>
-                    <h3>Compete</h3>
-                    <p>Join challenges, team up in squads, and climb the leaderboards.</p>
-                </div>
-                <div class="step">
-                    <div class="step-icon">
-                        <i data-lucide="gift"></i>
-                        <div class="step-number">03</div>
-                    </div>
-                    <h3>Earn Points</h3>
-                    <p>Collect points and badges for staying active and finishing challenges.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="badge"><i></i> Android first · launching soon</span>
+      <h1>Walk more.<br>Compete. <span class="grad">Win.</span></h1>
+      <p class="lede">Fitgoal turns your daily steps into challenges, leaderboards and streaks, so staying active is something you do with friends.</p>
+      <div class="hero-cta">
+        <a href="#early-access" class="btn btn-primary">Request early access
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#track" class="btn btn-ghost">See how it works</a>
+      </div>
+      <div class="hero-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>Syncs with Health Connect</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>No ads, no data selling</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>18+</span>
+      </div>
+    </div>
+    <div class="fan" aria-hidden="false">
+      <figure class="phone p-left"><img src="/img/app-ranks.jpg" width="630" height="1400" alt="Fitgoal leaderboard with a podium and ranked friends"></figure>
+      <figure class="phone p-right"><img src="/img/app-challenge.jpg" width="630" height="1400" alt="A Fitgoal challenge with live progress and steps to overtake the next place"></figure>
+      <figure class="phone p-main"><img src="/img/app-home.jpg" width="630" height="1400" alt="Fitgoal home screen with a daily goal ring, streak and points"></figure>
+    </div>
+  </div>
+</section>
 
-    <!-- Beta / contact -->
-    <section class="newsletter" id="contact">
-        <div class="container">
-            <div class="newsletter-content">
-                <h2>Want to try <span class="text-gradient">Fitgoal</span>?</h2>
-                <p>Fitgoal is launching on Android first. Email us to join the early-access list or to ask anything about the app.</p>
-                <div class="newsletter-form">
-                    <a class="btn btn-primary" href="mailto:jyothi@trisandya.com?subject=Fitgoal%20early%20access">
-                        <i data-lucide="mail"></i>
-                        Request early access
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- TRACK -->
+<section class="showcase" id="track">
+  <div class="wrap show-grid">
+    <div class="show-copy reveal">
+      <span class="eyebrow">Track</span>
+      <h2>Your whole day,<br>in one ring.</h2>
+      <p>Open Fitgoal and see exactly where you stand against today's goal. Your steps sync quietly in the background.</p>
+      <ul class="ticks">
+        <li>Steps, distance, calories and active minutes from Health Connect</li>
+        <li>A daily goal you set yourself, with a streak that rewards consistency</li>
+        <li>A weekly view that shows which days you hit it</li>
+      </ul>
+    </div>
+    <div class="show-visual reveal">
+      <figure class="phone"><img src="/img/app-profile.jpg" width="630" height="1400" loading="lazy" alt="Fitgoal profile showing streak, total steps, followers and local rank"></figure>
+    </div>
+  </div>
+</section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <h3>Fitgoal</h3>
-                    <p>Gamify your fitness journey. Compete. Connect. Conquer.</p>
-                </div>
-                <div class="footer-links">
-                    <div class="link-group">
-                        <h4>Product</h4>
-                        <ul>
-                            <li><a href="#features">Features</a></li>
-                            <li><a href="#how">How it works</a></li>
-                        </ul>
-                    </div>
-                    <div class="link-group">
-                        <h4>Company</h4>
-                        <ul>
-                            <li><a href="https://www.trisandya.com">Trisandya Technology Solutions</a></li>
-                            <li><a href="mailto:jyothi@trisandya.com">Contact</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; <span id="year">2026</span> Trisandya Technology Solutions Private Limited. Fitgoal is a product of Trisandya.</p>
-            </div>
-        </div>
-    </footer>
+<!-- COMPETE -->
+<section class="showcase" id="compete">
+  <div class="wrap show-grid flip">
+    <div class="show-copy reveal">
+      <span class="eyebrow">Compete</span>
+      <h2>Challenges worth<br>showing up for.</h2>
+      <p>Join a public challenge or start your own and invite friends with a code. Standings update every time your steps sync.</p>
+      <ul class="ticks">
+        <li>Public or private challenges with a clear step target</li>
+        <li>Live pacer: see how many steps separate you from the next place</li>
+        <li>Winners are announced when the challenge ends</li>
+      </ul>
+    </div>
+    <div class="show-visual reveal">
+      <div class="duo">
+        <figure class="phone"><img src="/img/app-challenges.jpg" width="630" height="1400" loading="lazy" alt="List of Fitgoal challenges with cover art and your rank in each"></figure>
+        <figure class="phone"><img src="/img/app-challenge.jpg" width="630" height="1400" loading="lazy" alt="Challenge detail with live performance ring and leaderboard"></figure>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <script src="script.js"></script>
+<!-- RANK -->
+<section class="showcase" id="rank">
+  <div class="wrap show-grid">
+    <div class="show-copy reveal">
+      <span class="eyebrow">Climb</span>
+      <h2>See exactly<br>who's next.</h2>
+      <p>Leaderboards that make every extra lap count, with your own row always pinned in view.</p>
+      <ul class="ticks">
+        <li>Rankings for today, this week, this month and all time</li>
+        <li>A friends view, so the rivalry stays personal</li>
+        <li>A podium for the top three, and the gap to the next rank</li>
+      </ul>
+    </div>
+    <div class="show-visual reveal">
+      <figure class="phone"><img src="/img/app-ranks.jpg" width="630" height="1400" loading="lazy" alt="Fitgoal weekly leaderboard with podium and ranked list"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-sec" id="more">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">And more</span>
+      <h2>Everything around your steps.</h2>
+      <p>Squads, a feed, streaks and badges: the things that bring people back tomorrow.</p>
+    </div>
+  </div>
+  <div class="gallery" tabindex="0" aria-label="More Fitgoal screens">
+    <figure><div class="phone"><img src="/img/app-squad.jpg" width="630" height="1400" loading="lazy" alt="Fitgoal squad with pooled weekly steps, invite code and ranked members"></div><figcaption>Squads<small>Pool steps with up to 20 friends</small></figcaption></figure>
+    <figure><div class="phone"><img src="/img/app-activity.jpg" width="630" height="1400" loading="lazy" alt="Fitgoal activity feed with posts, step stats, likes and comments"></div><figcaption>Activity feed<small>Share progress, cheer friends on</small></figcaption></figure>
+    <figure><div class="phone"><img src="/img/app-achievements.jpg" width="630" height="1400" loading="lazy" alt="Fitgoal achievements with streak calendar and badges"></div><figcaption>Streaks &amp; badges<small>A calendar that shows your consistency</small></figcaption></figure>
+    <figure><div class="phone"><img src="/img/app-home.jpg" width="630" height="1400" loading="lazy" alt="Fitgoal home screen with daily goal ring"></div><figcaption>Points<small>Earn them for goals and challenges</small></figcaption></figure>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>From first step to the podium.</h2>
+      <p>Setup takes a minute. After that, Fitgoal keeps itself up to date.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Sign in</h3><p>Use your phone number and a one-time password. Fitgoal is for adults aged 18 and over.</p></div>
+      <div class="step reveal"><h3>Connect Health Connect</h3><p>Allow read access to steps, distance and active calories. The first sync imports the last 30 days.</p></div>
+      <div class="step reveal"><h3>Join a challenge</h3><p>Pick a public challenge, or create a private one and share the code with friends.</p></div>
+      <div class="step reveal"><h3>Climb the board</h3><p>Standings update automatically. Earn points and badges along the way.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust" id="privacy">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Your data</span>
+      <h2>Only what the game needs.</h2>
+      <p>Fitgoal needs your activity to rank you fairly. We keep that narrow, and you stay in control of it.</p>
+    </div>
+    <div class="trust-grid">
+      <div class="tcard reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Three values, one total a day</h3>
+        <p>We read steps, distance and active calories from Health Connect, stored as a daily total. No raw sensor samples, no location tracking.</p>
+      </div>
+      <div class="tcard reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a10 10 0 100-20 10 10 0 000 20z"/><path d="M8 12l3 3 5-6"/></svg></div>
+        <h3>Fair play</h3>
+        <p>Manually entered steps are excluded and implausible counts are rejected, so leaderboards stay honest.</p>
+      </div>
+      <div class="tcard reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></div>
+        <h3>Delete anytime</h3>
+        <p>Delete your account and data from inside the app whenever you like. No ads and we never sell your data.</p>
+      </div>
+    </div>
+    <p class="trust-links reveal">Read the <a href="/privacy/">Privacy Policy</a>, the <a href="/terms/">Terms of Service</a>, or see how to <a href="/delete-account/">delete your account</a>.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Questions</span>
+      <h2>Good to know.</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details><summary>Which phones does Fitgoal work on?</summary><p>Fitgoal is launching on Android first and reads your steps from Health Connect. iOS with Apple Health is planned after the Android launch.</p></details>
+      <details><summary>What health data does Fitgoal read?</summary><p>Only steps, distance and active calories, stored as one total per day. Fitgoal never writes to Health Connect and does not collect your location. Details are in the <a href="/privacy/">Privacy Policy</a>.</p></details>
+      <details><summary>Can I cheat by typing in steps?</summary><p>No. Manually entered steps are excluded, and counts that are implausible are rejected. Accounts that repeatedly try to cheat can be blocked.</p></details>
+      <details><summary>Who can use Fitgoal?</summary><p>Anyone aged 18 or over. You sign in with your phone number and a one-time password.</p></details>
+      <details><summary>How do I delete my account?</summary><p>In the app, go to Profile and tap Delete account. If you can't open the app, follow the steps on the <a href="/delete-account/">account deletion page</a>.</p></details>
+      <details><summary>How can I get early access?</summary><p>Email <a href="mailto:jyothi@trisandya.com?subject=Fitgoal%20early%20access">jyothi@trisandya.com</a> and we'll add you to the early-access list.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="early-access">
+  <div class="wrap">
+    <div class="cta-card reveal">
+      <h2>Ready to make every step count?</h2>
+      <p>Fitgoal is launching on Android first. Email us to join the early-access list, or to ask anything about the app.</p>
+      <a class="btn btn-primary" href="mailto:jyothi@trisandya.com?subject=Fitgoal%20early%20access">Request early access
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/" class="brand">FITGOAL</a>
+        <p>Walk more. Compete. Win. A social fitness app by Trisandya Technology Solutions.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul><li><a href="#track">Track</a></li><li><a href="#compete">Compete</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li></ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/delete-account/">Delete account</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul><li><a href="https://www.trisandya.com" rel="noopener">Trisandya</a></li><li><a href="mailto:jyothi@trisandya.com">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Trisandya Technology Solutions Private Limited. All rights reserved.</span>
+      <span>Fitgoal is not a medical device and does not give medical advice.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/script.js" defer></script>
 </body>
 </html>
