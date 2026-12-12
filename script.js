@@ -4,10 +4,8 @@ document.addEventListener('DOMContentLoaded', function() {
     lucide.createIcons();
     
     // Testimonial slider
-    initTestimonialSlider();
     
     // Newsletter form
-    initNewsletterForm();
     
     // Smooth scrolling for anchor links
     initSmoothScrolling();
@@ -18,72 +16,6 @@ document.addEventListener('DOMContentLoaded', function() {
     // Add floating elements animation
     initFloatingElements();
 });
-
-// Testimonial Slider
-function initTestimonialSlider() {
-    let currentTestimonial = 0;
-    const testimonials = document.querySelectorAll('.testimonial-card');
-    const dots = document.querySelectorAll('.dot');
-    
-    function showTestimonial(index) {
-        // Hide all testimonials
-        testimonials.forEach(testimonial => {
-            testimonial.classList.remove('active');
-        });
-        
-        // Remove active class from all dots
-        dots.forEach(dot => {
-            dot.classList.remove('active');
-        });
-        
-        // Show current testimonial
-        if (testimonials[index]) {
-            testimonials[index].classList.add('active');
-        }
-        
-        // Activate current dot
-        if (dots[index]) {
-            dots[index].classList.add('active');
-        }
-        
-        currentTestimonial = index;
-    }
-    
-    // Auto-advance testimonials
-    setInterval(() => {
-        const nextIndex = (currentTestimonial + 1) % testimonials.length;
-        showTestimonial(nextIndex);
-    }, 5000);
-    
-    // Dot click handlers
-    dots.forEach((dot, index) => {
-        dot.addEventListener('click', () => {
-            showTestimonial(index);
-        });
-    });
-}
-
-// Newsletter Form
-function initNewsletterForm() {
-    const form = document.getElementById('newsletterForm');
-    
-    if (form) {
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const email = form.querySelector('input[type="email"]').value;
-            
-            // Simulate form submission
-            console.log('Newsletter signup:', email);
-            
-            // Show success message (you can replace this with your preferred notification method)
-            showNotification('Thank you for subscribing!', 'success');
-            
-            // Reset form
-            form.reset();
-        });
-    }
-}
 
 // Smooth Scrolling
 function initSmoothScrolling() {

@@ -455,8 +455,8 @@ body {
 
 .steps-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 60px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
     max-width: 1000px;
     margin: 0 auto;
 }
@@ -1001,4 +1001,22 @@ body {
         width: 240px;
         height: 480px;
     }
+}
+
+
+/* Hero wordmark: solid white so it stays readable on the animated gradient background */
+.hero .hero-title .gradient-text {
+    background: none;
+    -webkit-text-fill-color: #fff;
+    color: #fff;
+    animation: none;
+    text-shadow: 0 4px 24px rgba(16, 19, 26, 0.25);
+}
+
+/* Early-access banner sits on a dark green gradient: keep the highlighted word readable */
+.newsletter .text-gradient {
+    background: none;
+    -webkit-text-fill-color: #d4ff00;
+    color: #d4ff00;
+    animation: none;
 }
