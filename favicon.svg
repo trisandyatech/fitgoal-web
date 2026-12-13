@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#10131a"/><path d="M20 14h26v9H30v8h13v9H30v11h-10z" fill="#caf300"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2E3440"/><stop offset="1" stop-color="#1B1F27"/></linearGradient>
+<clipPath id="f"><path d="M26 22H96L90 45H49V55H82L76 78H49V100H26Z"/></clipPath>
+</defs>
+<rect width="120" height="120" rx="26" fill="url(#bg)"/>
+<g transform="translate(60 60) scale(0.78) translate(-62 -61)">
+<path d="M26 22H96L90 45H49V55H82L76 78H49V100H26Z" fill="#D4FF00"/>
+<g clip-path="url(#f)">
+<g fill="none" stroke="#7C9F00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<path d="M62 47L44 74"/><path d="M62 48L79 55L88 44"/><path d="M62 48L48 52L34 60"/><path d="M44 74L68 79L64 99"/><path d="M44 74L36 90L24 100"/>
+</g>
+<circle cx="72" cy="32" r="9.5" fill="#7C9F00"/>
+</g>
+</g>
+</svg>
