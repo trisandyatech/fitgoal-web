@@ -24,7 +24,7 @@
   <div class="legal-hero"><div class="wrap" style="max-width:800px">
     <span class="eyebrow">Legal</span>
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective 13 December 2026</p>
+    <p class="meta">Effective 15 December 2026</p>
   </div></div>
   <article class="legal">
 
@@ -40,6 +40,7 @@
 <tr><td><strong>Email address</strong> and, if you sign in with Google, your Google name and account ID. If you sign up with email, a password (kept only as a one-way hash). Older accounts may also hold a phone number.</td><td>Create and secure your account, and email you sign-in codes</td><td>Only you and us</td></tr>
 <tr><td><strong>Name, username, bio, profile photo</strong></td><td>Show who you are to friends</td><td>Other Fitgoal users</td></tr>
 <tr><td><strong>Steps, distance and active calories</strong>, read from Health Connect on your phone, one total per day</td><td>Your goal ring, streaks, challenges, leaderboards, points</td><td>Totals and rankings appear to other users on leaderboards and in challenges you join. Your daily history is visible only to you.</td></tr>
+<tr><td><strong>Place names</strong> (area, city, state, country), from your approximate location if you tap "Allow location", or a city you type</td><td>Show leaderboards for your area, city, state and country</td><td>Other users see your place on leaderboards. Your coordinates are never shown or stored.</td></tr>
 <tr><td>Which apps supplied your steps, and how many hand-entered steps we ignored</td><td>Keep rankings and rewards fair (hand-typed steps do not count)</td><td>Only us</td></tr>
 <tr><td><strong>Body details</strong> you choose to add: height, weight, goal weight, birth date, sex</td><td>Calorie estimates and your own weight trend</td><td>Only you. Never shown to others.</td></tr>
 <tr><td>Posts, comments, likes, follows, squads and challenges you create or join</td><td>The social features</td><td>Other users, as the feature implies (for example, a post appears in feeds)</td></tr>
@@ -48,12 +49,12 @@
 <tr><td>A device identifier created by the app, and your IP address when you connect</td><td>Remember trusted devices at sign-in, prevent abuse and fix faults</td><td>Only us</td></tr>
 <tr><td>Crash reports: device model, Android version, what the app was doing when it failed, and an anonymous account ID</td><td>Find and fix bugs</td><td>Only us and Google (Firebase Crashlytics)</td></tr>
 </tbody></table></div>
-<p><strong>Location.</strong> Fitgoal does not collect your device's location.</p>
+<p><strong>Location.</strong> Fitgoal never tracks you in the background. Location is optional and used only to set your place for leaderboards. When you tap "Allow location", Android asks for <em>approximate</em> location permission. The app reads your position once, our server turns it into place names (area, city, state, country), and then the coordinates are discarded. We save only the place names, not your coordinates. If you decline, or type a city instead, the app works the same, and you see the leaderboard for everyone on Fitgoal. You can change your place at any time on the Ranks screen, and withdraw the permission in Android Settings.</p>
 <p><strong>What we do not collect:</strong> your contacts, photos (other than a profile picture you choose), microphone or camera data, heart rate, workouts or sleep from Health Connect, or any advertising identifier.</p>
 
 <h2>3. How we use it</h2>
 <ul>
-<li>To run Fitgoal: show your progress, challenges, leaderboards, feed, points and rewards.</li>
+<li>To run Fitgoal: show your progress, challenges, leaderboards (including by place), feed, points and rewards.</li>
 <li>To keep it fair: we check that step counts are plausible, ignore hand-entered steps, and can block accounts that cheat.</li>
 <li>To keep it safe and working: sign-in security, preventing abuse, fixing crashes.</li>
 <li>To notify you about activity you care about. You can switch notifications off in your phone's settings at any time.</li>
@@ -71,6 +72,7 @@
 <ul>
 <li><strong>Google Firebase</strong>: delivers push notifications (Firebase Cloud Messaging) and collects crash reports (Crashlytics). It receives your push token, device details and the anonymous account ID.</li>
 <li><strong>Google Sign-In</strong>: if you choose it, Google confirms your identity and tells us your name, email address and account ID.</li>
+<li><strong>OpenStreetMap Nominatim</strong> (a place-name lookup service): when you set your location, our server sends it your coordinates, or the city you typed, to get the place names back. We send nothing that identifies you.</li>
 <li><strong>Email delivery providers</strong>: send the sign-in codes to your email address.</li>
 <li><strong>A cloud hosting provider</strong>: hosts our servers, database and profile photos.</li>
 </ul>
@@ -82,7 +84,7 @@
 <h2>7. How long we keep it</h2>
 <ul>
 <li><strong>While your account is active:</strong> your data stays so the app can work.</li>
-<li><strong>When you delete your account</strong> (Profile, then Delete account, or follow our <a href="/delete-account/">account deletion page</a>): your profile, steps, posts, comments, points, body details and notifications are deleted immediately. Backups are overwritten within 30 days.</li>
+<li><strong>When you delete your account</strong> (Profile, then Delete account, or follow our <a href="/delete-account/">account deletion page</a>): your profile, place, steps, posts, comments, points, body details and notifications are deleted immediately. Backups are overwritten within 30 days.</li>
 <li><strong>Sign-in codes</strong> expire after 5 minutes and are removed when you delete your account.</li>
 <li><strong>Server logs</strong> are kept for a limited time, no longer than 90 days.</li>
 <li><strong>Crash reports</strong> are kept by Firebase for up to 90 days.</li>
@@ -92,7 +94,7 @@
 <ul>
 <li><strong>See and correct</strong> your name, bio, photo and body details in the app (Profile, then Edit profile or Body).</li>
 <li><strong>Delete</strong> your account and data in the app, or by email if you cannot open it (see our <a href="/delete-account/">account deletion page</a>).</li>
-<li><strong>Withdraw permissions</strong> (Health Connect, notifications) in your phone's settings.</li>
+<li><strong>Withdraw permissions</strong> (Health Connect, location, notifications) in your phone's settings. Change your place on the Ranks screen.</li>
 <li><strong>Ask us</strong> for a copy of your data, a correction, or erasure, or make a complaint, by writing to <a href="mailto:support@fitgoal.app">support@fitgoal.app</a>. We reply within 30 days.</li>
 </ul>
 <p>If you are in India, the Digital Personal Data Protection Act, 2023 gives you these rights, including the right to nominate someone to exercise them on your behalf, and to complain to the Data Protection Board of India if we do not resolve your concern.</p>
