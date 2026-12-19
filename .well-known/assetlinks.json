@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.fitgoal",
+      "sha256_cert_fingerprints": [
+        "ED:04:13:38:D9:15:04:C9:37:6D:F8:E5:FA:92:7C:DD:A2:A0:42:C1:6A:20:30:0F:19:D8:2E:5B:43:A9:EE:D0",
+        "C9:91:08:6E:08:A3:31:50:DC:6C:59:47:5D:11:21:34:56:C9:6F:7D:39:2B:51:09:09:99:F0:5B:EF:D8:33:1D"
+      ]
+    }
+  }
+]
