@@ -56,7 +56,7 @@ p { margin: 0; }
 .nav { position: sticky; top: 0; z-index: 50; background: rgba(12, 16, 22, 0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid transparent; transition: border-color .25s; }
 .nav.scrolled { border-bottom-color: var(--line); }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-.brand { font-family: var(--font-head); font-weight: 800; font-size: 25px; letter-spacing: 0.01em; color: var(--brand); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 800; font-size: 25px; letter-spacing: 0.01em; color: var(--brand); }
 .links { display: flex; gap: 34px; font-size: 15px; font-weight: 500; color: var(--muted); }
 .links a:hover { color: var(--text); }
 .nav-cta { padding: 10px 20px; font-size: 14px; }
@@ -254,3 +254,4 @@ a.store-btn:hover { transform: translateY(-2px); border-color: var(--brand); }
 .store-btn.is-soon { opacity: .6; cursor: default; border-style: dashed; }
 .cta-card .stores { justify-content: center; margin-top: 8px; }
 @media (prefers-reduced-motion: reduce) { .store-btn { transition: none; } }
+.brand img { width: 36px; height: 36px; border-radius: 9px; display: block; }
