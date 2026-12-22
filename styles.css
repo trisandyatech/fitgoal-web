@@ -255,3 +255,31 @@ a.store-btn:hover { transform: translateY(-2px); border-color: var(--brand); }
 .cta-card .stores { justify-content: center; margin-top: 8px; }
 @media (prefers-reduced-motion: reduce) { .store-btn { transition: none; } }
 .brand img { width: 36px; height: 36px; border-radius: 9px; display: block; }
+
+/* ---------- Tools and guides ---------- */
+.crumbs { font-size: 14px; color: var(--dim); margin-bottom: 18px; }
+.crumbs a:hover { color: var(--text); }
+.crumbs span[aria-hidden] { margin: 0 4px; }
+.calc { margin: 28px 0 22px; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.calc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 20px; }
+.calc label { display: grid; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.calc input, .calc select { width: 100%; font: inherit; font-size: 17px; color: var(--text); background: var(--bg); border: 1px solid var(--line-2); border-radius: 12px; padding: 12px 14px; min-height: 48px; }
+.calc input:focus, .calc select:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+.calc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.calc [hidden] { display: none; }
+.results { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 0 0 40px; }
+.res { padding: 22px; border: 1px solid rgba(52, 217, 176, 0.28); border-radius: var(--radius); background: radial-gradient(90% 120% at 0% 0%, rgba(52, 217, 176, 0.12), transparent 70%), var(--surface); }
+.res small { display: block; color: var(--dim); font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.res strong { display: block; font-family: var(--font-head); font-size: 34px; font-weight: 800; color: var(--text); margin: 6px 0 2px; line-height: 1.1; }
+.res span { color: var(--muted); font-size: 14px; }
+.cta-inline { margin: 48px 0 8px; padding: 32px; border: 1px solid rgba(52, 217, 176, 0.28); border-radius: 24px; background: radial-gradient(70% 120% at 50% 0%, rgba(52, 217, 176, 0.14), transparent 70%), var(--surface); text-align: center; }
+.legal .cta-inline h3 { margin: 0 0 10px; font-size: 26px; }
+.legal .cta-inline p { color: var(--muted); max-width: 520px; margin: 0 auto 22px; }
+.legal .cta-inline .btn { color: var(--on-brand); border-bottom: 0; }
+.guide-list { display: grid; gap: 16px; margin: 30px 0 10px; }
+.legal .guide-card { display: block; padding: 24px 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--text); transition: border-color .2s, transform .2s; }
+.legal .guide-card:hover { border-color: var(--brand); transform: translateY(-2px); }
+.legal .guide-card h3 { margin: 0 0 6px; font-size: 21px; }
+.legal .guide-card p { margin: 0; color: var(--muted); font-size: 16px; }
+@media (max-width: 600px) { .calc-grid, .results { grid-template-columns: 1fr; } .res strong { font-size: 30px; } }
+@media (prefers-reduced-motion: reduce) { .guide-card { transition: none; } }
