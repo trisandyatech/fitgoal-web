@@ -20,7 +20,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; overflow-x: clip; }
 body {
   margin: 0;
   background: var(--bg);
@@ -206,11 +206,11 @@ section { position: relative; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
-  .hero-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); text-align: center; }
   .hero .lede { margin: 0 auto; }
   .hero-cta, .hero-meta { justify-content: center; }
   .fan { height: 560px; margin-top: 30px; }
-  .show-grid, .show-grid.flip { grid-template-columns: 1fr; gap: 50px; text-align: center; }
+  .show-grid, .show-grid.flip { grid-template-columns: minmax(0, 1fr); gap: 50px; text-align: center; }
   .show-grid.flip .show-copy { order: 0; }
   .show-copy > p { margin: 0 auto; }
   .ticks { text-align: left; max-width: 480px; margin-left: auto; margin-right: auto; }
@@ -242,6 +242,11 @@ section { position: relative; }
   .cta-card { padding: 60px 22px; border-radius: 24px; }
   .foot-grid { grid-template-columns: 1fr; }
   .section-head { margin-bottom: 44px; }
+}
+
+@media (max-width: 400px) {
+  .duo { gap: 10px; }
+  .duo .phone { --w: 140px; }
 }
 
 /* ---------- Store buttons ---------- */
