@@ -16,7 +16,7 @@ const { variant = 'site' } = Astro.props;
       <div class="foot-grid">
         <div class="foot-brand">
           <a href="/" class="brand"><img src="/img/logo.svg" alt="" width="36" height="36" />FITGOAL</a>
-          <p>Walk more. Compete. Win. A social fitness app by Trisandya Technology Solutions.</p>
+          <p>Walk more. Compete. Win.<br />A social fitness app by Trisandya Technology Solutions.</p>
           <div class="socials">
             {SOCIALS.map((s) => <a href={s.url} rel="noopener" aria-label={s.name} set:html={s.icon} />)}
           </div>
