@@ -1,0 +1,28 @@
+---
+// App screenshot, optimised at build time: AVIF + WebP + JPEG fallback,
+// at 320w and 630w so phones don't download the full-size file.
+// Source images live in src/assets/app/<name>.jpg.
+import { Picture } from 'astro:assets';
+
+interface Props {
+  name: string;
+  alt: string;
+  lazy?: boolean;
+}
+const { name, alt, lazy = true } = Astro.props;
+
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/app/*.jpg', { eager: true });
+const shot = shots[`../assets/app/${name}.jpg`];
+if (!shot) throw new Error(`AppShot: no image src/assets/app/${name}.jpg`);
+---
+<Picture
+  src={shot.default}
+  alt={alt}
+  widths={[320, 630]}
+  sizes="(max-width: 760px) 250px, 310px"
+  formats={['avif', 'webp']}
+  quality={72}
+  loading={lazy ? 'lazy' : 'eager'}
+  fetchpriority={lazy ? undefined : 'high'}
+  decoding="async"
+/>

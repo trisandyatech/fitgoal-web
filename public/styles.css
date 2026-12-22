@@ -89,6 +89,7 @@ p { margin: 0; }
   border: 9px solid #05070b; border-radius: 42px; overflow: hidden; background: #05070b;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 50px 90px -30px rgba(0, 0, 0, 0.85), 0 0 100px -40px rgba(52, 217, 176, 0.3);
 }
+.phone picture { display: block; }
 .phone img { width: 100%; height: auto; border-radius: 32px; }
 .fan { position: relative; height: 620px; display: flex; justify-content: center; margin-left: 24px; }
 .fan .phone { position: absolute; top: 0; }

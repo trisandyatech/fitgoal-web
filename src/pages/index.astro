@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import AppShot from '../components/AppShot.astro';
 ---
 <Base
   title="Fitgoal: Step Challenge App to Walk More with Friends"
@@ -44,9 +45,9 @@ import Base from '../layouts/Base.astro';
         </div>
       </div>
       <div class="fan" aria-hidden="false">
-        <figure class="phone p-left"><img src="/img/app-ranks.jpg" width="630" height="1400" alt="Fitgoal leaderboard with a podium and ranked friends"></figure>
-        <figure class="phone p-right"><img src="/img/app-challenge.jpg" width="630" height="1400" alt="A Fitgoal challenge with live progress and steps to overtake the next place"></figure>
-        <figure class="phone p-main"><img src="/img/app-home.jpg" width="630" height="1400" alt="Fitgoal home screen with a daily goal ring, streak and points"></figure>
+        <figure class="phone p-left"><AppShot name="app-ranks" alt="Fitgoal leaderboard with a podium and ranked friends" lazy={false} /></figure>
+        <figure class="phone p-right"><AppShot name="app-challenge" alt="A Fitgoal challenge with live progress and steps to overtake the next place" lazy={false} /></figure>
+        <figure class="phone p-main"><AppShot name="app-home" alt="Fitgoal home screen with a daily goal ring, streak and points" lazy={false} /></figure>
       </div>
     </div>
   </section>
@@ -65,7 +66,7 @@ import Base from '../layouts/Base.astro';
         </ul>
       </div>
       <div class="show-visual reveal">
-        <figure class="phone"><img src="/img/app-profile.jpg" width="630" height="1400" loading="lazy" alt="Fitgoal profile showing streak, total steps, followers and local rank"></figure>
+        <figure class="phone"><AppShot name="app-profile" alt="Fitgoal profile showing streak, total steps, followers and local rank" /></figure>
       </div>
     </div>
   </section>
@@ -85,8 +86,8 @@ import Base from '../layouts/Base.astro';
       </div>
       <div class="show-visual reveal">
         <div class="duo">
-          <figure class="phone"><img src="/img/app-challenges.jpg" width="630" height="1400" loading="lazy" alt="List of Fitgoal challenges with cover art and your rank in each"></figure>
-          <figure class="phone"><img src="/img/app-challenge.jpg" width="630" height="1400" loading="lazy" alt="Challenge detail with live performance ring and leaderboard"></figure>
+          <figure class="phone"><AppShot name="app-challenges" alt="List of Fitgoal challenges with cover art and your rank in each" /></figure>
+          <figure class="phone"><AppShot name="app-challenge" alt="Challenge detail with live performance ring and leaderboard" /></figure>
         </div>
       </div>
     </div>
@@ -106,7 +107,7 @@ import Base from '../layouts/Base.astro';
         </ul>
       </div>
       <div class="show-visual reveal">
-        <figure class="phone"><img src="/img/app-ranks.jpg" width="630" height="1400" loading="lazy" alt="Fitgoal weekly leaderboard with podium and ranked list"></figure>
+        <figure class="phone"><AppShot name="app-ranks" alt="Fitgoal weekly leaderboard with podium and ranked list" /></figure>
       </div>
     </div>
   </section>
@@ -126,8 +127,8 @@ import Base from '../layouts/Base.astro';
       </div>
       <div class="show-visual reveal">
         <div class="duo">
-          <figure class="phone"><img src="/img/app-sleep.jpg" width="630" height="1400" loading="lazy" alt="Fitgoal sleep screen with last night's sleep ring, average, bedtime and a weekly chart"></figure>
-          <figure class="phone"><img src="/img/app-sleep-tips.jpg" width="630" height="1400" loading="lazy" alt="Fitgoal sleep stages and personalised tips based on your recent nights"></figure>
+          <figure class="phone"><AppShot name="app-sleep" alt="Fitgoal sleep screen with last night's sleep ring, average, bedtime and a weekly chart" /></figure>
+          <figure class="phone"><AppShot name="app-sleep-tips" alt="Fitgoal sleep stages and personalised tips based on your recent nights" /></figure>
         </div>
       </div>
     </div>
@@ -148,8 +149,8 @@ import Base from '../layouts/Base.astro';
       </div>
       <div class="show-visual reveal">
         <div class="duo">
-          <figure class="phone"><img src="/img/app-water.jpg" width="630" height="1400" loading="lazy" alt="Fitgoal water screen with today's progress ring, quick add buttons, streak and a weekly chart"></figure>
-          <figure class="phone"><img src="/img/app-water-reminders.jpg" width="630" height="1400" loading="lazy" alt="Fitgoal water reminder settings: first and last reminder time, how often, and subtle or alarm style"></figure>
+          <figure class="phone"><AppShot name="app-water" alt="Fitgoal water screen with today's progress ring, quick add buttons, streak and a weekly chart" /></figure>
+          <figure class="phone"><AppShot name="app-water-reminders" alt="Fitgoal water reminder settings: first and last reminder time, how often, and subtle or alarm style" /></figure>
         </div>
       </div>
     </div>
@@ -165,10 +166,10 @@ import Base from '../layouts/Base.astro';
       </div>
     </div>
     <div class="gallery" tabindex="0" aria-label="More Fitgoal screens">
-      <figure><div class="phone"><img src="/img/app-squad.jpg" width="630" height="1400" loading="lazy" alt="Fitgoal squad with pooled weekly steps, invite code and ranked members"></div><figcaption>Squads<small>Pool steps with up to 20 friends</small></figcaption></figure>
-      <figure><div class="phone"><img src="/img/app-activity.jpg" width="630" height="1400" loading="lazy" alt="Fitgoal activity feed with posts, step stats, likes and comments"></div><figcaption>Activity feed<small>Share progress, cheer friends on</small></figcaption></figure>
-      <figure><div class="phone"><img src="/img/app-achievements.jpg" width="630" height="1400" loading="lazy" alt="Fitgoal achievements with streak calendar and badges"></div><figcaption>Streaks &amp; badges<small>A calendar that shows your consistency</small></figcaption></figure>
-      <figure><div class="phone"><img src="/img/app-home.jpg" width="630" height="1400" loading="lazy" alt="Fitgoal home screen with daily goal ring"></div><figcaption>Points<small>Earn them for goals and challenges</small></figcaption></figure>
+      <figure><div class="phone"><AppShot name="app-squad" alt="Fitgoal squad with pooled weekly steps, invite code and ranked members" /></div><figcaption>Squads<small>Pool steps with up to 20 friends</small></figcaption></figure>
+      <figure><div class="phone"><AppShot name="app-activity" alt="Fitgoal activity feed with posts, step stats, likes and comments" /></div><figcaption>Activity feed<small>Share progress, cheer friends on</small></figcaption></figure>
+      <figure><div class="phone"><AppShot name="app-achievements" alt="Fitgoal achievements with streak calendar and badges" /></div><figcaption>Streaks &amp; badges<small>A calendar that shows your consistency</small></figcaption></figure>
+      <figure><div class="phone"><AppShot name="app-home" alt="Fitgoal home screen with daily goal ring" /></div><figcaption>Points<small>Earn them for goals and challenges</small></figcaption></figure>
     </div>
   </section>
 
