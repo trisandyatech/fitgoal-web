@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Page not found · Fitgoal"
+  robots="noindex"
+  ogType={false}
+  header="brand"
+  footer="none"
+  siteScript={false}
+  headerScrolled={false}
+  fontsHref="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600&display=swap"
+>
+  <main class="wrap" style="min-height:70vh;display:grid;place-content:center;text-align:center;gap:18px">
+    <p class="eyebrow">404</p>
+    <h1 style="font-size:clamp(44px,7vw,84px);font-weight:800">Off the track.</h1>
+    <p style="color:var(--muted);font-size:19px">We couldn't find that page.</p>
+    <p><a class="btn btn-primary" href="/">Back to Fitgoal</a></p>
+  </main>
+</Base>

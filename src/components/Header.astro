@@ -1,0 +1,41 @@
+---
+// variant:
+//   home   - one-page nav with section anchors
+//   site   - guides/tools nav (Step calculator, Guides, FAQ)
+//   back   - legal pages: "← Back to site"
+//   brand  - logo only
+interface Props {
+  variant?: 'home' | 'site' | 'back' | 'brand';
+  scrolled?: boolean;
+}
+const { variant = 'site', scrolled = variant !== 'home' } = Astro.props;
+const PLAY = 'https://play.google.com/store/apps/details?id=app.fitgoal';
+const homeLinks = [
+  ['#track', 'Track'],
+  ['#compete', 'Compete'],
+  ['#more', 'Screens'],
+  ['#how', 'How it works'],
+  ['#faq', 'FAQ'],
+  ['/guides/', 'Guides'],
+];
+const siteLinks = [
+  ['/tools/steps-to-km-calories/', 'Step calculator'],
+  ['/guides/', 'Guides'],
+  ['/#faq', 'FAQ'],
+];
+const links = variant === 'home' ? homeLinks : siteLinks;
+const hasNav = variant === 'home' || variant === 'site';
+---
+<header class:list={['nav', { scrolled }]} id={variant === 'home' ? 'nav' : undefined}>
+  <div class="wrap nav-inner">
+    <a href="/" class="brand" aria-label="Fitgoal home"><img src="/img/logo.svg" alt="" width="36" height="36" />FITGOAL</a>
+    {hasNav && (
+      <nav class="links" id="links" aria-label="Main">
+        {links.map(([href, label]) => <a href={href}>{label}</a>)}
+      </nav>
+      <a href={PLAY} rel="noopener" class="btn btn-primary nav-cta" data-track="store_click" data-store="google_play" data-location="nav">Get the app</a>
+      <button class="menu-btn" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    )}
+    {variant === 'back' && <a href="/" class="btn btn-ghost nav-cta">← Back to site</a>}
+  </div>
+</header>

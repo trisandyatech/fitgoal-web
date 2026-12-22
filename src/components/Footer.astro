@@ -1,0 +1,54 @@
+---
+import { SOCIALS, SUPPORT_EMAIL, COMPANY } from '../data/site';
+
+// variant:
+//   full   - home page footer
+//   site   - compact footer for guides and tools
+//   legal  - compact footer for privacy, terms, delete-account
+interface Props {
+  variant?: 'full' | 'site' | 'legal';
+}
+const { variant = 'site' } = Astro.props;
+---
+{variant === 'full' ? (
+  <footer class="footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="/" class="brand"><img src="/img/logo.svg" alt="" width="36" height="36" />FITGOAL</a>
+          <p>Walk more. Compete. Win. A social fitness app by Trisandya Technology Solutions.</p>
+          <div class="socials">
+            {SOCIALS.map((s) => <a href={s.url} rel="noopener" aria-label={s.name} set:html={s.icon} />)}
+          </div>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul><li><a href="#track">Track</a></li><li><a href="#compete">Compete</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li><li><a href="/guides/">Walking guides</a></li><li><a href="/tools/steps-to-km-calories/">Step calculator</a></li></ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/delete-account/">Delete account</a></li></ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul><li><a href="https://www.trisandya.com" rel="noopener">Trisandya</a></li><li><a href={`mailto:${SUPPORT_EMAIL}`}>Contact</a></li></ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span id="year">2026</span> {COMPANY}. All rights reserved.</span>
+        <span>Fitgoal is not a medical device and does not give medical advice.</span>
+      </div>
+    </div>
+  </footer>
+) : (
+  <footer class="simple-foot">
+    <div class="wrap">
+      <span>© {COMPANY}</span>
+      {variant === 'legal' ? (
+        <span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/delete-account/">Delete account</a> · <a href={`mailto:${SUPPORT_EMAIL}`}>Contact</a></span>
+      ) : (
+        <span><a href="/">Home</a> · <a href="/tools/steps-to-km-calories/">Step calculator</a> · <a href="/guides/">Guides</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href={`mailto:${SUPPORT_EMAIL}`}>Contact</a></span>
+      )}
+    </div>
+  </footer>
+)}

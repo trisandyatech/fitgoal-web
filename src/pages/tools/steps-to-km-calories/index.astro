@@ -1,0 +1,129 @@
+---
+import Base from '../../../layouts/Base.astro';
+---
+<Base
+  title="Steps to Km and Calories Calculator: Convert Steps to Distance"
+  description="Free steps to km and calories calculator. Enter your steps and height to see distance in km and miles, walking time and calories burned."
+  path="/tools/steps-to-km-calories/"
+  robots="index, follow, max-image-preview:large"
+  ogType="website"
+  jsonLd={[{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.fitgoal.app/"}, {"@type": "ListItem", "position": 2, "name": "Step calculator", "item": "https://www.fitgoal.app/tools/steps-to-km-calories/"}]}, {"@type": "WebApplication", "name": "Steps to km and calories calculator", "url": "https://www.fitgoal.app/tools/steps-to-km-calories/", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Fitgoal", "url": "https://www.fitgoal.app/"}}]}]}
+  header="site"
+  footer="site"
+>
+  <main>
+    <div class="legal-hero"><div class="wrap" style="max-width:800px">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Step calculator</span></nav>
+      <span class="eyebrow">Free tool</span>
+      <h1>Steps to km and calories calculator</h1>
+    
+    </div></div>
+    <article class="legal">
+
+  <p>Enter your height and your steps to estimate how far you walked, how long it took and roughly how many calories you used. The numbers update as you type, and nothing you enter leaves your browser.</p>
+
+  <form class="calc" id="calc" onsubmit="return false">
+    <div class="calc-grid">
+      <label>Steps<input id="steps" type="number" inputmode="numeric" min="0" max="200000" value="10000"></label>
+      <label>Height unit
+        <select id="hunit"><option value="cm">Centimetres</option><option value="ftin">Feet and inches</option></select>
+      </label>
+      <label id="h-cm">Height (cm)<input id="hcm" type="number" inputmode="decimal" min="100" max="230" value="165"></label>
+      <span id="h-ftin" class="calc-pair" hidden>
+        <label>Feet<input id="hft" type="number" inputmode="numeric" min="3" max="7" value="5"></label>
+        <label>Inches<input id="hin" type="number" inputmode="decimal" min="0" max="11.9" value="5"></label>
+      </span>
+      <label>Weight (kg)<input id="kg" type="number" inputmode="decimal" min="25" max="250" value="65"></label>
+      <label>Stride estimate
+        <select id="sex"><option value="0.414">Average</option><option value="0.415">Male</option><option value="0.413">Female</option></select>
+      </label>
+      <label>Walking pace
+        <select id="pace"><option value="4">Easy, 4 km/h</option><option value="5" selected>Steady, 5 km/h</option><option value="6">Brisk, 6 km/h</option></select>
+      </label>
+      <label>Stride length (optional, cm)<input id="stride" type="number" inputmode="decimal" min="30" max="130" placeholder="Auto from height"></label>
+    </div>
+  </form>
+
+  <div class="results" aria-live="polite">
+    <div class="res"><small>Distance</small><strong id="r-km">0 km</strong><span id="r-mi"></span></div>
+    <div class="res"><small>Time walking</small><strong id="r-time">0 min</strong><span id="r-spm"></span></div>
+    <div class="res"><small>Calories used</small><strong id="r-cal">0 kcal</strong><span>from walking, above resting</span></div>
+    <div class="res"><small>Steps per km</small><strong id="r-spk">0</strong><span id="r-stride"></span></div>
+  </div>
+
+  <h2>How the estimate works</h2>
+  <p><strong>Stride length.</strong> Your average step is roughly 41.4% of your height, a common rule of thumb (about 41.5% for men and 41.3% for women). A 165 cm person therefore takes steps of about 68 cm, which is around 1,460 steps per kilometre. If you know your real stride length, enter it and the calculator uses that instead.</p>
+  <p><strong>Distance.</strong> Steps multiplied by stride length.</p>
+  <p><strong>Calories.</strong> Walking uses about 0.5 kcal for every kilogram of body weight for every kilometre, on top of what your body burns at rest. The calculator multiplies that by your weight and distance. It is an estimate: age, fitness, terrain, hills, and carrying a load all change the real figure, so treat it as a guide and not a measurement.</p>
+  <p><strong>Time.</strong> Distance divided by the pace you choose.</p>
+
+  <h2>Quick reference</h2>
+  <p>For a person about 165 cm tall (stride around 68 cm), 65 kg, at a steady pace:</p>
+  <div class="table-wrap"><table>
+  <thead><tr><th>Steps</th><th>Distance</th><th>Time</th><th>Calories (approx.)</th></tr></thead>
+  <tbody>
+  <tr><td>2,000</td><td>1.4 km</td><td>16 min</td><td>45 kcal</td></tr>
+  <tr><td>5,000</td><td>3.4 km</td><td>41 min</td><td>110 kcal</td></tr>
+  <tr><td>8,000</td><td>5.5 km</td><td>65 min</td><td>180 kcal</td></tr>
+  <tr><td>10,000</td><td>6.8 km</td><td>82 min</td><td>220 kcal</td></tr>
+  <tr><td>12,000</td><td>8.2 km</td><td>98 min</td><td>265 kcal</td></tr>
+  </tbody></table></div>
+
+  <h2>Frequently asked questions</h2>
+  <h3>How many steps are in a kilometre?</h3>
+  <p>For most adults it is between about 1,250 and 1,500 steps, depending on height and how fast you walk. Taller people take longer steps and need fewer. Use the calculator above for your own number, or see the <a href="/guides/how-many-steps-in-a-km/">table by height</a>.</p>
+  <h3>How many kilometres is 10,000 steps?</h3>
+  <p>Roughly 6.5 to 8 km for most adults. See our guide on <a href="/guides/how-many-steps-a-day/">how many steps a day you need</a>.</p>
+  <h3>How many calories does 10,000 steps burn?</h3>
+  <p>Usually somewhere between about 200 and 400 kcal, depending mostly on your weight and pace. Heavier people use more energy per step.</p>
+  <h3>Is the calorie figure the same as my watch or phone shows?</h3>
+  <p>Not exactly. Devices use different formulas, and some include the calories you would have burned anyway while resting. This calculator shows only the extra energy from walking.</p>
+
+  <aside class="cta-inline">
+    <h3>Turn your steps into a game</h3>
+    <p>Fitgoal is a step challenge app for Android. Start a challenge with friends, climb the leaderboard and keep your streak alive.</p>
+    <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.fitgoal" rel="noopener" data-track="store_click" data-store="google_play" data-location="calculator">Get Fitgoal on Google Play</a>
+  </aside>
+  <h2>Keep reading</h2>
+  <ul><li><a href="/guides/how-many-steps-a-day/">How many steps a day do you really need?</a></li><li><a href="/guides/10000-steps-myth/">The 10,000 steps myth: where it came from</a></li><li><a href="/guides/30-day-walking-plan/">A 30-day walking plan that builds a habit</a></li></ul>
+  <p class="note">Fitgoal is not a medical device and this page is general information, not medical advice. If you have a health condition or have been inactive for a long time, ask a doctor before changing how much you exercise.</p>
+
+    </article>
+  </main>
+  <Fragment slot="scripts">
+    <script is:inline>
+    (function(){
+      var $=function(i){return document.getElementById(i)};
+      function num(i){var v=parseFloat($(i).value);return isFinite(v)?v:0}
+      function fmt(n,d){return n.toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:0})}
+      function heightCm(){
+        if($('hunit').value==='cm') return num('hcm');
+        return (num('hft')*12+num('hin'))*2.54;
+      }
+      function calc(){
+        var steps=Math.max(0,num('steps')), kg=Math.max(0,num('kg')), pace=num('pace')||5;
+        var h=heightCm(), custom=num('stride');
+        var strideCm=custom>0?custom:h*parseFloat($('sex').value);
+        if(!(strideCm>0)){strideCm=0}
+        var km=steps*strideCm/100000;
+        var mins=pace>0?km/pace*60:0;
+        var kcal=km*kg*0.5;
+        $('r-km').textContent=fmt(km,2)+' km';
+        $('r-mi').textContent=fmt(km*0.621371,2)+' miles';
+        $('r-time').textContent=mins>=90?fmt(Math.floor(mins/60),0)+' h '+fmt(Math.round(mins%60),0)+' min':fmt(Math.round(mins),0)+' min';
+        $('r-spm').textContent=mins>0?'about '+fmt(Math.round(steps/mins),0)+' steps a minute':'';
+        $('r-cal').textContent=fmt(Math.round(kcal),0)+' kcal';
+        $('r-spk').textContent=strideCm>0?fmt(Math.round(100000/strideCm),0):'0';
+        $('r-stride').textContent=strideCm>0?'stride about '+fmt(Math.round(strideCm),0)+' cm':'';
+        if(window.dataLayer&&!calc.sent&&steps>0){calc.sent=1;dataLayer.push({event:'calculator_used',tool:'steps_to_km_calories'})}
+      }
+      $('hunit').addEventListener('change',function(){
+        var cm=$('hunit').value==='cm';
+        $('h-cm').hidden=!cm; $('h-ftin').hidden=cm; calc();
+      });
+      document.getElementById('calc').addEventListener('input',calc);
+      calc();
+    })();
+    </script>
+  </Fragment>
+</Base>

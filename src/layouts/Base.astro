@@ -1,0 +1,100 @@
+---
+import GTMHead from '../components/GTMHead.astro';
+import GTMBody from '../components/GTMBody.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Path such as "/guides/" - becomes the canonical and og:url. Omit for no canonical. */
+  path?: string;
+  robots?: string;
+  /** og:type. Pass false to omit Open Graph and Twitter tags. */
+  ogType?: string | false;
+  /** Override og:/twitter: title and description when they differ from the page's. */
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImageAlt?: string;
+  ogLocale?: string;
+  /** One <script type="application/ld+json"> is emitted per entry. */
+  jsonLd?: object[];
+  header?: 'home' | 'site' | 'back' | 'brand' | 'none';
+  headerScrolled?: boolean;
+  footer?: 'full' | 'site' | 'legal' | 'none';
+  /** Load /script.js (nav toggle, reveal-on-scroll). */
+  siteScript?: boolean;
+  fontsHref?: string;
+}
+
+const {
+  title,
+  description,
+  path,
+  robots = 'index, follow, max-image-preview:large',
+  ogType = 'website',
+  ogTitle = title,
+  ogDescription = description,
+  ogImageAlt,
+  ogLocale,
+  jsonLd = [],
+  header = 'site',
+  headerScrolled,
+  footer = 'site',
+  siteScript = true,
+  fontsHref = 'https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
+} = Astro.props;
+
+const url = path ? SITE + path : undefined;
+const ogImage = `${SITE}/img/og.jpg`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <GTMHead />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  {description && <meta name="description" content={description} />}
+  {robots && <meta name="robots" content={robots} />}
+  {url && <link rel="canonical" href={url} />}
+  <meta name="theme-color" content="#0c1016" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  {ogType && (
+    <>
+      <meta property="og:type" content={ogType} />
+      <meta property="og:site_name" content="Fitgoal" />
+      <meta property="og:title" content={ogTitle} />
+      {ogDescription && <meta property="og:description" content={ogDescription} />}
+      {url && <meta property="og:url" content={url} />}
+      <meta property="og:image" content={ogImage} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+      {ogLocale && <meta property="og:locale" content={ogLocale} />}
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={ogTitle} />
+      {ogDescription && <meta name="twitter:description" content={ogDescription} />}
+      <meta name="twitter:image" content={ogImage} />
+    </>
+  )}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href={fontsHref} rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <slot name="head" />
+  {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+</head>
+<body>
+  <GTMBody />
+  {header !== 'none' && <Header variant={header} scrolled={headerScrolled} />}
+  <slot />
+  {footer !== 'none' && <Footer variant={footer} />}
+  {siteScript && <script is:inline src="/script.js" defer></script>}
+  <script is:inline src="/analytics.js" defer></script>
+  <slot name="scripts" />
+</body>
+</html>

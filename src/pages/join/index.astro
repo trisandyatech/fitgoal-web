@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base
+  title="You're invited · Fitgoal"
+  robots="noindex"
+  ogType={false}
+  header="brand"
+  footer="none"
+  siteScript={false}
+  headerScrolled={true}
+>
+  <main class="wrap" style="min-height:75vh;display:grid;place-content:center;text-align:center;gap:18px;padding:40px 0">
+    <p class="eyebrow">Invitation</p>
+    <h1 id="title" style="font-size:clamp(34px,6vw,64px);font-weight:800">You're invited to Fitgoal</h1>
+    <p id="lead" style="color:var(--muted);font-size:19px;max-width:520px;margin:0 auto">A friend wants you to walk with them. Get the app, then use the code below.</p>
+    <p id="codebox" hidden style="font-family:Outfit,sans-serif;font-weight:800;font-size:clamp(36px,8vw,56px);letter-spacing:.18em;margin:6px 0"></p>
+    <p id="actions" style="display:none;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a id="open" class="btn btn-primary" href="#" data-track="invite_open_app">Open in Fitgoal</a>
+      <a id="install" class="btn btn-ghost" href="/" data-track="store_click" data-store="google_play" data-location="invite">Get the app</a>
+    </p>
+    <p id="note" style="color:var(--muted);font-size:15px;max-width:520px;margin:0 auto"></p>
+  </main>
+  <Fragment slot="scripts">
+    <script is:inline>
+    (function () {
+      var PLAY_URL = 'https://play.google.com/store/apps/details?id=app.fitgoal';
+      var params = new URLSearchParams(location.search);
+      var kind = params.get('k');
+      var code = params.get('c') || '';
+      var okKind = kind === 'squad' || kind === 'challenge' || kind === 'app';
+      var okCode = /^[A-Za-z0-9]{4,12}$/.test(code);
+      var $ = function (id) { return document.getElementById(id); };
+      if (!okKind || !okCode) {
+        $('lead').textContent = "This invite link looks incomplete. Ask your friend to send it again.";
+        return;
+      }
+      code = code.toUpperCase();
+      var isApp = kind === 'app';
+      $('title').textContent = isApp ? 'A friend invited you to Fitgoal' : 'Join my Fitgoal ' + kind;
+      $('lead').textContent = isApp
+        ? 'Walk more, compete with friends and win rewards. Install Fitgoal and your invite is applied for you. If it is not, enter this code when you sign up.'
+        : 'Install Fitgoal, sign in, then open the app and enter this code. Already have the app? Tap Open in Fitgoal.';
+      $('codebox').textContent = code;
+      $('codebox').hidden = false;
+      (window.dataLayer = window.dataLayer || []).push({ event: 'invite_view', invite_kind: kind });
+      $('actions').style.display = 'flex';
+      $('open').href = 'fitgoal://join/' + kind + '/' + code;
+      // Google Play hands the referrer text to the app on first launch, so the invite survives the install.
+      var playHref = isApp ? PLAY_URL + '&referrer=' + encodeURIComponent('ref=' + code + '&utm_source=invite') : PLAY_URL;
+      if (PLAY_URL) { $('install').href = playHref; } else { $('note').textContent = 'Fitgoal is launching on Google Play soon. Keep this code handy.'; }
+    })();
+    </script>
+  </Fragment>
+</Base>
