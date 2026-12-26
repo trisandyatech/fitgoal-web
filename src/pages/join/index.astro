@@ -40,14 +40,16 @@ import Base from '../../layouts/Base.astro';
       $('title').textContent = isApp ? 'A friend invited you to Fitgoal' : 'Join my Fitgoal ' + kind;
       $('lead').textContent = isApp
         ? 'Walk more, compete with friends and win rewards. Install Fitgoal and your invite is applied for you. If it is not, enter this code when you sign up.'
-        : 'Install Fitgoal, sign in, then open the app and enter this code. Already have the app? Tap Open in Fitgoal.';
+        : 'Install Fitgoal and sign in, and this invite opens for you. If it does not, open the app and enter this code. Already have the app? Tap Open in Fitgoal.';
       $('codebox').textContent = code;
       $('codebox').hidden = false;
       (window.dataLayer = window.dataLayer || []).push({ event: 'invite_view', invite_kind: kind });
       $('actions').style.display = 'flex';
       $('open').href = 'fitgoal://join/' + kind + '/' + code;
       // Google Play hands the referrer text to the app on first launch, so the invite survives the install.
-      var playHref = isApp ? PLAY_URL + '&referrer=' + encodeURIComponent('ref=' + code + '&utm_source=invite') : PLAY_URL;
+      // "Join Fitgoal" links carry ref=CODE; squad/challenge links carry inv=squad.CODE so the app opens that invite after sign-up.
+      var refText = (isApp ? 'ref=' + code : 'inv=' + kind + '.' + code) + '&utm_source=invite&utm_medium=' + kind;
+      var playHref = PLAY_URL + '&referrer=' + encodeURIComponent(refText);
       if (PLAY_URL) { $('install').href = playHref; } else { $('note').textContent = 'Fitgoal is launching on Google Play soon. Keep this code handy.'; }
     })();
     </script>
