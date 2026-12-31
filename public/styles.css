@@ -235,7 +235,7 @@ section { position: relative; }
   .hero-cta .store-btn { justify-content: flex-start; width: 100%; }
   .hero-cta .btn { width: 100%; max-width: 280px; justify-content: center; }
   .hero-meta { flex-direction: column; align-items: center; gap: 12px; }
-  .fan { height: 470px; }
+  .fan { height: 470px; margin-left: 0; }
   .fan .p-main { --w: 230px; }
   .fan .p-left, .fan .p-right { --w: 190px; }
   .fan .p-left { transform: translateX(-108%) translateY(40px) rotate(-7deg); }
@@ -244,7 +244,8 @@ section { position: relative; }
   .duo .phone { --w: 160px; border-width: 6px; border-radius: 28px; }
   .duo .phone img { border-radius: 22px; }
   .duo .phone:last-child { margin-top: 40px; }
-  .show-visual .phone { --w: 250px; }
+  .show-visual .phone, .show-visual .duo .phone { --w: 250px; }
+  .show-visual .duo .phone { --w: min(160px, 40vw); }
   .showcase, .gallery-sec, .how, .trust, .faq { padding: 72px 0; }
   .steps { grid-template-columns: 1fr; }
   .gallery .phone { --w: 230px; }
@@ -297,3 +298,15 @@ a.store-btn:hover { transform: translateY(-2px); border-color: var(--brand); }
 .legal .guide-card p { margin: 0; color: var(--muted); font-size: 16px; }
 @media (max-width: 600px) { .calc-grid, .results { grid-template-columns: 1fr; } .res strong { font-size: 30px; } }
 @media (prefers-reduced-motion: reduce) { .guide-card { transition: none; } }
+
+/* Legal tables: stack rows as cards on small screens instead of side-scrolling */
+@media (max-width: 700px) {
+  .legal .table-wrap { overflow: visible; border: 0; }
+  .legal table, .legal tbody, .legal tr, .legal td { display: block; min-width: 0; width: 100%; }
+  .legal thead { display: none; }
+  .legal tr { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); margin: 0 0 12px; padding: 4px 0; }
+  .legal td { border-top: 0; padding: 8px 16px; }
+  .legal td:nth-child(2)::before, .legal td:nth-child(3)::before { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 2px; font-weight: 700; }
+  .legal td:nth-child(2)::before { content: 'Why we need it'; }
+  .legal td:nth-child(3)::before { content: 'Who can see it'; }
+}
