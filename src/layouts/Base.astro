@@ -4,6 +4,11 @@ import GTMBody from '../components/GTMBody.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../data/site';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+
+// Content hash in the URL so Cloudflare/browsers never serve a stale copy after a deploy.
+const assetV = (f: string) => createHash('md5').update(readFileSync(`public/${f}`)).digest('hex').slice(0, 8);
 
 interface Props {
   title: string;
@@ -84,7 +89,7 @@ const ogImage = `${SITE}/img/og.jpg`;
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href={fontsHref} rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href={`/styles.css?v=${assetV('styles.css')}`} />
   <slot name="head" />
   {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
 </head>
@@ -93,8 +98,8 @@ const ogImage = `${SITE}/img/og.jpg`;
   {header !== 'none' && <Header variant={header} scrolled={headerScrolled} />}
   <slot />
   {footer !== 'none' && <Footer variant={footer} />}
-  {siteScript && <script is:inline src="/script.js" defer></script>}
-  <script is:inline src="/analytics.js" defer></script>
+  {siteScript && <script is:inline src={`/script.js?v=${assetV('script.js')}`} defer></script>}
+  <script is:inline src={`/analytics.js?v=${assetV('analytics.js')}`} defer></script>
   <slot name="scripts" />
 </body>
 </html>
