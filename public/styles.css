@@ -56,9 +56,9 @@ p { margin: 0; }
 .nav.scrolled { border-bottom-color: var(--line); }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 800; font-size: 25px; letter-spacing: 0.01em; color: var(--brand); }
-.links { display: flex; gap: 34px; font-size: 15px; font-weight: 500; color: var(--muted); }
+.links { display: flex; gap: 34px; white-space: nowrap; font-size: 15px; font-weight: 500; color: var(--muted); }
 .links a:hover { color: var(--text); }
-.nav-cta { padding: 10px 20px; font-size: 14px; }
+.nav-cta { padding: 10px 20px; font-size: 14px; white-space: nowrap; }
 .menu-btn { display: none; background: none; border: 1px solid var(--line-2); border-radius: 12px; width: 44px; height: 44px; color: var(--text); cursor: pointer; }
 .menu-btn svg { width: 22px; height: 22px; margin: auto; }
 
@@ -209,7 +209,24 @@ section { position: relative; }
 .simple-foot a:hover { color: var(--text); }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 980px) {
+/* Narrow desktops: keep two columns but shrink the hero phone fan so it stays inside its column */
+@media (min-width: 1101px) and (max-width: 1280px) {
+  .fan { height: 540px; margin-left: 0; }
+  .fan .p-main { --w: 240px; }
+  .fan .p-left, .fan .p-right { --w: 200px; }
+  .show-visual .phone { --w: 270px; }
+  .duo .phone { --w: 215px; }
+  .show-grid { gap: 50px; }
+}
+@media (max-width: 1024px) {
+  /* Collapse the nav to a menu before the links can crowd the logo (tablets, small laptops) */
+  .links { display: none; }
+  .menu-btn { display: grid; }
+  .links.open { display: flex; flex-direction: column; gap: 6px; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 28px 26px; background: rgba(12, 16, 22, 0.96); border-bottom: 1px solid var(--line); }
+  .links.open a { padding: 12px 0; font-size: 18px; }
+  .nav-inner > .nav-cta:not(.nav-back) { margin-left: auto; margin-right: 12px; }
+}
+@media (max-width: 1100px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); text-align: center; }
   .hero .lede { margin: 0 auto; }
   .hero-cta, .hero-meta { justify-content: center; }
@@ -224,11 +241,7 @@ section { position: relative; }
 }
 @media (max-width: 760px) {
   body { font-size: 16px; }
-  .links { display: none; }
-  .nav-cta { display: none; }
-  .menu-btn { display: grid; }
-  .links.open { display: flex; flex-direction: column; gap: 6px; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 28px 26px; background: rgba(12, 16, 22, 0.96); border-bottom: 1px solid var(--line); }
-  .links.open a { padding: 12px 0; font-size: 18px; }
+  .nav-cta:not(.nav-back) { display: none; }
   .hero { padding-top: 40px; }
   .hero-cta { flex-direction: column; gap: 12px; }
   .hero-cta .stores { flex-direction: column; align-items: stretch; width: 100%; max-width: 280px; }
